@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="achicaizaS5.Views.vPersona"
+    Title="CRUD PERSONAS">
+
+    <VerticalStackLayout Padding="20" Spacing="10">
+
+        <Label
+            Text="CRUD PERSONAS"
+            FontSize="25"
+            HorizontalOptions="Center"
+            TextColor="Green"/>
+
+        <Entry
+            x:Name="txtName"
+            Placeholder="Ingrese nombre"/>
+
+        <Button
+            x:Name="btnAgregar"
+            Text="Agregar Persona"
+            Clicked="btnAgregar_Clicked"/>
+
+        <Button
+            x:Name="btnListar"
+            Text="Listar Personas"
+            Clicked="btnListar_Clicked"/>
+
+        <Label
+            x:Name="lblStatus"
+            TextColor="Blue"/>
+
+        <CollectionView x:Name="listaPersonas">
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate>
+
+                    <Grid ColumnDefinitions="*,*,*,*">
+
+                        <Label
+                            Grid.Column="0"
+                            Text="{Binding Id}"/>
+
+                        <Label
+                            Grid.Column="1"
+                            Text="{Binding Name}"/>
+
+                        <Button
+                            Grid.Column="2"
+                            Text="Editar"
+                            Clicked="btnEditar_Clicked"
+                            CommandParameter="{Binding .}"/>
+
+                        <Button
+                            Grid.Column="3"
+                            Text="Eliminar"
+                            Clicked="btnEliminar_Clicked"
+                            CommandParameter="{Binding .}"/>
+
+                    </Grid>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <Entry
+            x:Name="txtEditName"
+            Placeholder="Nuevo nombre"/>
+
+        <Label
+            x:Name="lblPersonId"
+            IsVisible="False"/>
+
+        <Button
+            x:Name="btnActualizar"
+            Text="Actualizar"
+            Clicked="btnActualizar_Clicked"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>
